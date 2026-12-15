@@ -170,7 +170,7 @@
   hero.querySelector('[data-back]').addEventListener('click', function () { st.glass = false; lens.hidden = handle.hidden = true; back(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && st.view !== 'out') back(); });
 
-  var wide = window.matchMedia('(min-width:981px)'), phone = window.matchMedia('(max-width:720px)');
+  var wide = window.matchMedia('(min-width:981px)'), phone = window.matchMedia('(max-width:720px) and (pointer:coarse)');
   function fit() {
     var w = wrap.clientWidth, h = wrap.clientHeight, s, ox = 0, oy = 0;
     if (!wide.matches) s = w / W;

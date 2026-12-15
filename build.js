@@ -56,7 +56,7 @@ ${strip}
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
 <a class="brand" href="/"><img src="/img/logo.png" width="196" height="84" alt="Research Pest Control"></a>
-<button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="bars" aria-hidden="true"></span></button>
+<button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span class="bars" aria-hidden="true"></span><span class="menu-word" aria-hidden="true">Menu</span></button>
 <nav id="site-nav" class="site-nav" aria-label="Main">${nav}</nav>
 <a class="btn btn-dark header-phone" href="tel:${cfg.phoneE164}">${cfg.phone}</a>
 </header>

@@ -19,8 +19,9 @@ button{font:inherit;cursor:pointer}
 .site-nav a{color:var(--ink);text-decoration:none;padding:12px 14px;border-radius:10px}
 .site-nav a:hover{background:var(--soft)}
 .site-nav a[aria-current=page]{color:var(--red)}
-.nav-toggle{display:none;background:var(--soft);color:var(--ink);border:0;border-radius:12px;padding:0;width:48px;height:48px;align-items:center;justify-content:center;flex:none}
-.bars{display:block;width:22px;height:3px;border-radius:2px;background:var(--ink);box-shadow:0 -7px 0 var(--ink),0 7px 0 var(--ink)}
+.nav-toggle{display:none;margin-left:auto;background:var(--soft);color:var(--ink);border:0;border-radius:10px;padding:12px 16px;font-weight:800;min-height:44px;align-items:center;justify-content:center;flex:none}
+.bars{display:none}
+.nav-toggle .bars{width:22px;height:3px;border-radius:2px;background:var(--ink);box-shadow:0 -7px 0 var(--ink),0 7px 0 var(--ink)}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:12px;border:0;font-weight:800;font-size:17px;text-decoration:none;line-height:1.1;text-align:center}
@@ -290,7 +291,7 @@ body{font-size:17px}
 .site-header{margin:8px 10px -78px;padding:6px 8px 6px 12px;min-height:66px;gap:8px;flex-wrap:wrap;border-radius:16px}
 .brand img{height:50px}
 .header-phone{font-size:15px;padding:10px 12px;min-height:44px}
-.nav-toggle{display:inline-flex;order:3}.header-phone{order:2;margin-left:auto}
+.nav-toggle{display:inline-flex}
 .site-nav{display:none;order:5;width:100%;flex-direction:column;gap:2px;margin:0;padding:6px 0 8px}
 .site-nav.is-open{display:flex}
 .site-nav a{padding:13px 12px;font-size:17px}
@@ -313,4 +314,10 @@ body{font-size:17px}
 html{scroll-padding-top:90px}
 }
 @media (max-width:420px){.facts{grid-template-columns:minmax(0,1fr)}.header-phone{font-size:14px;padding:10px}.brand img{height:46px}}
+/* phones only (touch screens): hamburger to the right of the phone number */
+@media (max-width:720px) and (pointer:coarse){
+.nav-toggle{order:3;margin-left:0;padding:0;width:48px;height:48px;border-radius:12px}
+.nav-toggle .bars{display:block}.menu-word{display:none}
+.header-phone{order:2;margin-left:auto}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
