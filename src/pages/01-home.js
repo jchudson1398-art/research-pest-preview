@@ -59,9 +59,9 @@ module.exports = (cfg, parts) => ({
 <div class="wrap">
 <h2 class="section-title">What we do</h2>
 <div class="cards3">
-<a class="svc" href="/pest-control/"><img src="/img/house-window-sm.jpg" width="768" height="512" alt="Ants and a wasp getting in around a window" loading="lazy"><div><h3>Pest Control</h3><p>A water-based spray inside and out: cracks, crevices, doors, windows and the slab line. Quarterly, monthly or as needed.</p><span class="more">How it works &rarr;</span></div></a>
+<a class="svc" href="/services/"><img src="/img/house-window-sm.jpg" width="768" height="512" alt="Ants and a wasp getting in around a window" loading="lazy"><div><h3>Pest Control</h3><p>A water-based spray inside and out: cracks, crevices, doors, windows and the slab line. Quarterly, monthly or as needed.</p><span class="more">How it works &rarr;</span></div></a>
 <a class="svc" href="/termites/"><img src="/img/house-foundation-sm.jpg" width="768" height="512" alt="Termite mud tubes climbing a foundation pier" loading="lazy"><div><h3>Termite Services</h3><p>Certified technicians treat the slab outside and the plumbing penetrations inside, using Termidor.</p><span class="more">Termite treatment &rarr;</span></div></a>
-<a class="svc" href="/pest-control/#wildlife"><img src="/img/house-attic-sm.jpg" width="768" height="512" alt="A squirrel and a mouse in an attic" loading="lazy"><div><h3>Wildlife Control</h3><p>We seal the holes, set the traps and remove raccoons, opossums, skunks and squirrels.</p><span class="more">Wildlife control &rarr;</span></div></a>
+<a class="svc" href="/services/#wildlife"><img src="/img/house-attic-sm.jpg" width="768" height="512" alt="A squirrel and a mouse in an attic" loading="lazy"><div><h3>Wildlife Control</h3><p>We seal the holes, set the traps and remove raccoons, opossums, skunks and squirrels.</p><span class="more">Wildlife control &rarr;</span></div></a>
 </div>
 </div>
 </section>
@@ -88,7 +88,7 @@ module.exports = (cfg, parts) => ({
 
 <section class="band band-soft">
 <div class="wrap area">
-<div><h2 class="section-title">Where we work</h2><p>Based in Cedar Park, we service homes and businesses across Central Texas.</p><p><a class="btn btn-dark" href="/about/">About us &amp; contact</a></p></div>
+<div><h2 class="section-title">Where we work</h2><p>Based in Cedar Park, we service homes and businesses across Central Texas.</p><p><a class="btn btn-dark" href="/about/">About us &amp; contact</a> <a class="btn btn-outline" href="/catalog/">Pest catalog</a></p></div>
 ${parts.towns()}
 </div>
 </section>

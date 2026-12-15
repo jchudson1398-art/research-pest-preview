@@ -15,7 +15,8 @@ function copyDir(from, to) {
 
 const NAV = [
   ['/', 'Home'],
-  ['/pest-control/', 'Pest Control'],
+  ['/services/', 'Services'],
+  ['/catalog/', 'Pest Catalog'],
   ['/termites/', 'Termites'],
   ['/about/', 'About & Contact'],
 ];

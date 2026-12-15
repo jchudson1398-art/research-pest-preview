@@ -5,6 +5,16 @@
     var open = nav.classList.toggle('is-open'); t.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
 
+  var filter = document.getElementById('catalog-filter');
+  if (filter) {
+    var cards = [].slice.call(document.querySelectorAll('.pest')), empty = document.getElementById('catalog-empty'), jump = document.querySelector('.catalog-jump');
+    filter.addEventListener('input', function () {
+      var q = filter.value.trim().toLowerCase(), shown = 0;
+      cards.forEach(function (c) { var ok = !q || c.dataset.name.indexOf(q) > -1 || c.textContent.toLowerCase().indexOf(q) > -1; c.hidden = !ok; if (ok) shown++; });
+      empty.hidden = shown > 0; if (jump) jump.hidden = !!q;
+    });
+  }
+
   var KEY = window.RPC_FORM_KEY || '';
   [].forEach.call(document.querySelectorAll('form[data-form]'), function (f) {
     var note = f.querySelector('[data-form-note]'), btn = f.querySelector('button[type=submit]');
