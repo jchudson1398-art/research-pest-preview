@@ -21,7 +21,7 @@ module.exports = (cfg, parts) => ({
 <p class="panel-sub">Give us a call!</p>
 <p><a class="phone-big" href="tel:${cfg.phoneE164}">${cfg.phone}</a></p>
 <div class="card"><h2 class="card-title">Or we&#39;ll call you</h2>${parts.form('short', 'hero-form')}</div>
-<p class="muted-on-red">Mon to Fri, 8am to 5pm.</p>
+<p class="hours"><span>Open</span> Mon to Fri, 8am to 5pm</p>
 </div>
 <div data-panel="in" hidden>
 <button class="btn btn-white btn-small" data-back>&larr; Back outside</button>
