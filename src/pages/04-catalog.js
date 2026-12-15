@@ -19,10 +19,19 @@ module.exports = (cfg, parts) => ({
 <div class="wrap">
 <nav class="catalog-jump" aria-label="Pests">${PESTS.map(([n]) => `<a href="#${slug(n)}">${n.replace('Rodents &ndash; ', '')}</a>`).join('')}</nav>
 <div class="catalog" id="catalog">
-${PESTS.map(([n, icon, text]) => `<article class="pest" id="${slug(n)}" data-name="${n.replace(/&[a-z]+;/g, ' ').toLowerCase()}">
-<div class="pest-icon"><img src="/img/bugs/${icon}.svg" width="100" height="100" alt="" loading="lazy"></div>
-<div><h2>${n}</h2><p>${text}</p><a class="more" href="#request">Get help with ${n.replace('Rodents &ndash; ', '').toLowerCase()} &rarr;</a></div>
-</article>`).join('\n')}
+${PESTS.map(([n, icon, text]) => { const short = n.replace('Rodents &ndash; ', ''); return `<article class="pest" id="${slug(n)}" data-name="${n.replace(/&[a-z]+;/g, ' ').toLowerCase()}">
+<div class="pest-inner">
+<div class="pest-front">
+<img src="/img/catalog/${slug(n)}.jpg" width="480" height="480" alt="${short}" loading="lazy">
+<div class="pest-label"><h2>${n}</h2><button type="button" class="pest-flip" aria-expanded="false">See info</button></div>
+</div>
+<div class="pest-back" inert>
+<h2>${n}</h2>
+<div class="pest-text" tabindex="0"><p>${text}</p></div>
+<div class="pest-actions"><button type="button" class="pest-flip">&larr; Picture</button><a class="more" href="#request">Get help &rarr;</a></div>
+</div>
+</div>
+</article>`; }).join('\n')}
 </div>
 <p class="catalog-empty" id="catalog-empty" hidden>No match in the catalog. Call us at <a href="tel:${cfg.phoneE164}">${cfg.phone}</a> and describe what you&#39;re seeing.</p>
 </div>

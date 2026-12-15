@@ -15,6 +15,15 @@
     });
   }
 
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.pest-flip'); if (!b) return;
+    var card = b.closest('.pest'), on = card.classList.toggle('is-flipped');
+    var front = card.querySelector('.pest-front'), back = card.querySelector('.pest-back');
+    if (on) { front.setAttribute('inert', ''); back.removeAttribute('inert'); } else { back.setAttribute('inert', ''); front.removeAttribute('inert'); }
+    card.querySelector('.pest-front .pest-flip').setAttribute('aria-expanded', on ? 'true' : 'false');
+    var next = (on ? back : front).querySelector('.pest-flip'); if (next) next.focus({ preventScroll: true });
+  });
+
   var KEY = window.RPC_FORM_KEY || '';
   [].forEach.call(document.querySelectorAll('form[data-form]'), function (f) {
     var note = f.querySelector('[data-form-note]'), btn = f.querySelector('button[type=submit]');
