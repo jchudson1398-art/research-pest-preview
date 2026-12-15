@@ -40,7 +40,7 @@
     window: ['house-window', 'Close-up of a front window'], garage: ['house-garage', 'Inside the garage'], crawl: ['house-foundation', 'Cutaway under the floor']
   };
   var NEAR = 150, DWELL = 320;
-  var st = { view: 'out', px: 430, py: 300, glass: false, armed: true }, k = 1, dwell = null, dwellFor = null;
+  var st = { view: 'out', px: 430, py: 300, glass: false, armed: true, touch: false }, k = 1, dwell = null, dwellFor = null;
 
   function el(tag, cls, parent) { var e = document.createElement(tag); if (cls) e.className = cls; if (parent) parent.appendChild(e); return e; }
   function place(e, b, z) { e.style.left = (b.x - b.s / 2) * z + 'px'; e.style.top = (b.y - b.s / 2) * z + 'px'; e.style.width = b.s * z + 'px'; e.style.height = b.s * z + 'px'; e.style.transform = 'rotate(' + b.r + 'deg)'; }
@@ -49,7 +49,7 @@
 
   // ---- outside layer
   var out = el('div', 'layer out', stage);
-  var front = el('img', '', out); front.src = '/img/house-front.jpg'; front.alt = 'A brick Central Texas home, seen from the street'; front.width = 1536; front.height = 1024;
+  var front = el('img', '', out); front.src = '/img/house-front.jpg'; front.alt = 'A brick Central Texas home, seen from the street'; front.width = 1536; front.height = 1024; front.draggable = false;
   el('div', 'door-dark', out);
   var leaf = el('div', 'door-leaf', out);
   var gdoor = el('div', 'gdoor', out), gleaf = el('div', 'gleaf', gdoor);
@@ -65,7 +65,7 @@
   var layers = {};
   Object.keys(IMG).forEach(function (v) {
     var l = el('div', 'layer', stage); layers[v] = l;
-    var im = el('img', '', l); im.dataset.src = '/img/' + IMG[v][0] + '.jpg'; im.alt = IMG[v][1]; im.width = 1536; im.height = 1024;
+    var im = el('img', '', l); im.dataset.src = '/img/' + IMG[v][0] + '.jpg'; im.alt = IMG[v][1]; im.width = 1536; im.height = 1024; im.draggable = false;
     D[v].forEach(function (b) { if (!b.h) place(el('div', 'bg b-' + b.k, l), b, 1); });
   });
   function loadImg(v) { var im = layers[v].querySelector('img'); if (!im.src) im.src = im.dataset.src; }
@@ -120,7 +120,7 @@
   }
 
   function move() {
-    var inside = st.view !== 'out', Z = inside ? 3 : 2, R = 80 * k, IR = R - 8, x = st.px, y = st.py;
+    var inside = st.view !== 'out', Z = inside ? 3 : 2, R = (st.touch ? 58 : 80) * k, IR = R - 8, x = st.px, y = st.py;
     lens.hidden = handle.hidden = !st.glass && !inside;
     lens.style.width = lens.style.height = R * 2 + 'px';
     lens.style.left = x - R + 'px'; lens.style.top = y - R + 'px';
@@ -152,7 +152,10 @@
 
   function at(e) {
     var r = stage.getBoundingClientRect(), s = r.width / W; if (!s) return;
-    st.px = Math.max(0, Math.min(W, (e.clientX - r.left) / s)); st.py = Math.max(0, Math.min(HT, (e.clientY - r.top) / s));
+    // on a touch screen the glass floats above the fingertip, so the finger does not hide it
+    st.touch = e.pointerType && e.pointerType !== 'mouse';
+    var lift = st.touch ? 62 : 0;
+    st.px = Math.max(0, Math.min(W, (e.clientX - r.left) / s)); st.py = Math.max(0, Math.min(HT, (e.clientY - lift - r.top) / s));
   }
   function pick(e) { st.glass = true; wrap.classList.add('has-glass'); at(e); move(); }
   wrap.addEventListener('pointerdown', function (e) {
@@ -167,6 +170,11 @@
   wrap.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') drop(); });
   wrap.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') drop(); });
   wrap.addEventListener('pointercancel', drop);
+  // stop phones from treating a press on the picture as "save image", text selection or a page scroll
+  wrap.addEventListener('touchstart', function (e) { if (!e.target.closest('.hs')) e.preventDefault(); }, { passive: false });
+  wrap.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
+  wrap.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  wrap.addEventListener('dragstart', function (e) { e.preventDefault(); });
   hero.querySelector('[data-back]').addEventListener('click', function () { st.glass = false; lens.hidden = handle.hidden = true; back(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && st.view !== 'out') back(); });
 

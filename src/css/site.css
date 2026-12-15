@@ -42,7 +42,9 @@ button{font:inherit;cursor:pointer}
 .hero-grid-2{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center;min-height:560px}
 .stage-wrap{position:relative;width:100%;aspect-ratio:3/2;border-radius:20px;overflow:hidden;background:#9cc7ee;box-shadow:0 14px 34px rgba(0,0,0,.35)}
 .stage{position:absolute;left:0;top:0;width:870px;height:580px;transform-origin:0 0;transform:scale(var(--s,1))}
-.stage-wrap{touch-action:none}.stage-wrap.has-glass,.stage-wrap.has-glass .hs{cursor:none}
+.stage-wrap{touch-action:none}
+.stage-wrap,.stage-wrap *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.stage img{pointer-events:none;-webkit-user-drag:none}.stage-wrap.has-glass,.stage-wrap.has-glass .hs{cursor:none}
 .stage-hint{margin:14px 2px 0;font-size:15px;color:var(--pink)}
 .panel h1{font-size:40px;color:#fff}
 .panel-sub{margin:10px 0 0;font-size:22px;font-weight:600;color:var(--pink)}
