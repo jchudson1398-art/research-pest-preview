@@ -24,7 +24,7 @@
     attic: ['In the attic.', 'Roof off. Warm, dark and quiet. We seal, patch and close up the holes, set the traps, and remove raccoons, opossums, skunks and squirrels.'],
     plan: ['Inside, room by room.', 'Roof off. Every room in an Austin home has its regulars, and scorpions get everywhere. Indoors we treat cracks and crevices and spot-treat where pests hide.'],
     garage: ['In the garage.', 'The easiest way in, and full of places to hide. Scorpions follow the bugs they eat, so we treat those too, then seal up the gaps.'],
-    crawl: ['Under the house.', 'Slab, crawlspace or basement: dark, damp and out of sight, so problems get a head start. We treat for termites, seal up the holes and trap what has moved in.'],
+    crawl: ['Under the house.', 'Slab, crawlspace or basement: dark, damp and out of sight, so problems get a head start. We treat termites and varmints, and block off access where they get in.'],
     window: ['Windows, cracks and the slab.', 'Most bugs walk in from outside. We spray around doors, windows and the slab line, and treat the slab for termites.']
   };
   // x,y: where the hint dot sits. r: the spot the glass has to reach [x0,y0,x1,y1]. All in stage units (870 x 580).
