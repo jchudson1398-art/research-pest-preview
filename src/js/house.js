@@ -170,7 +170,7 @@
   hero.querySelector('[data-back]').addEventListener('click', function () { st.glass = false; lens.hidden = handle.hidden = true; back(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && st.view !== 'out') back(); });
 
-  var wide = window.matchMedia('(min-width:981px)');
+  var wide = window.matchMedia('(min-width:981px)'), phone = window.matchMedia('(max-width:720px)');
   function fit() {
     var w = wrap.clientWidth, h = wrap.clientHeight, s, ox = 0, oy = 0;
     if (!wide.matches) s = w / W;
@@ -181,7 +181,7 @@
     }
     k = Math.max(0.4, Math.min(2.4, 1 / s));
     stage.style.transform = 'translate(' + ox + 'px,' + oy + 'px) scale(' + s + ')';
-    stage.style.setProperty('--k', k);
+    stage.style.setProperty('--k', k); stage.style.setProperty('--dk', phone.matches ? k * 0.5 : k);
     move();
   }
   if (window.ResizeObserver) new ResizeObserver(fit).observe(wrap); else window.addEventListener('resize', fit);
