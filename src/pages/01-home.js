@@ -10,7 +10,7 @@ module.exports = (cfg, parts) => ({
 <div class="slide is-on" data-slide="0">
 <div class="hero-grid">
 <div>
-<div class="stage-wrap" id="stage-wrap">
+<div class="stage-wrap" id="stage-wrap" data-view="out">
 <div class="stage" id="stage" data-view="out"></div>
 </div>
 <p class="stage-hint">Tap a red dot to look inside, then move the magnifying glass around. On a phone, drag your finger.</p>

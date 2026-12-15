@@ -75,7 +75,7 @@
   }
   function enter(s) {
     st.view = s.v; st.px = s.px; st.py = s.py;
-    stage.dataset.view = s.v;
+    stage.dataset.view = wrap.dataset.view = s.v; fit();
     out.classList.add('is-off');
     Object.keys(layers).forEach(function (v) { layers[v].classList.toggle('is-on', v === s.v); });
     lensIn.innerHTML = '';
@@ -90,7 +90,7 @@
   }
   function back() {
     clearTimeout(timer);
-    st.view = 'out'; stage.dataset.view = 'out';
+    st.view = 'out'; stage.dataset.view = wrap.dataset.view = 'out'; fit();
     out.classList.remove('is-off'); leaf.classList.remove('is-open');
     Object.keys(layers).forEach(function (v) { layers[v].classList.remove('is-on'); });
     lens.hidden = handle.hidden = true;
@@ -110,7 +110,7 @@
   }
   function pointer(e) {
     if (st.view === 'out') return;
-    var r = stage.getBoundingClientRect(), s = r.width / W;
+    var r = stage.getBoundingClientRect(), s = r.width / W; if (!s) return;
     st.px = Math.max(0, Math.min(W, (e.clientX - r.left) / s)); st.py = Math.max(0, Math.min(580, (e.clientY - r.top) / s));
     move();
   }
@@ -119,9 +119,18 @@
   hero.querySelector('[data-back]').addEventListener('click', back);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && st.view !== 'out') back(); });
 
+  var wide = window.matchMedia('(min-width:981px)');
   function fit() {
-    var s = wrap.clientWidth / W; k = Math.max(1, Math.min(2.4, 0.9 / s));
-    stage.style.setProperty('--s', s); stage.style.setProperty('--k', k);
+    var w = wrap.clientWidth, h = wrap.clientHeight, s, ox = 0, oy = 0;
+    if (!wide.matches) s = w / W;
+    else if (st.view === 'out') { s = Math.max(w / W, h / 580); ox = (w - W * s) / 2; oy = -(580 * s - h) * 0.27; }
+    else {
+      var pl = 14, pr = 14, pt = 14, pb = 14, aw = w - pl - pr, ah = h - pt - pb;
+      s = Math.min(aw / W, ah / 580); ox = pl + (aw - W * s) / 2; oy = pt + (ah - 580 * s) / 2;
+    }
+    k = Math.max(0.4, Math.min(2.4, 1 / s));
+    stage.style.transform = 'translate(' + ox + 'px,' + oy + 'px) scale(' + s + ')';
+    stage.style.setProperty('--k', k);
     if (st.view !== 'out') move();
   }
   if (window.ResizeObserver) new ResizeObserver(fit).observe(wrap); else window.addEventListener('resize', fit);
