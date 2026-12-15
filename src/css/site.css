@@ -40,7 +40,7 @@ button{font:inherit;cursor:pointer}
 .hero-grid-2{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center;min-height:560px}
 .stage-wrap{position:relative;width:100%;aspect-ratio:3/2;border-radius:20px;overflow:hidden;background:#9cc7ee;box-shadow:0 14px 34px rgba(0,0,0,.35)}
 .stage{position:absolute;left:0;top:0;width:870px;height:580px;transform-origin:0 0;transform:scale(var(--s,1))}
-.stage[data-view]:not([data-view=out]){touch-action:none;cursor:none}
+.stage-wrap{touch-action:none}.stage-wrap.has-glass,.stage-wrap.has-glass .hs{cursor:none}
 .stage-hint{margin:14px 2px 0;font-size:15px;color:var(--pink)}
 .panel h1{font-size:40px;color:#fff}
 .panel-sub{margin:10px 0 0;font-size:22px;font-weight:600;color:var(--pink)}
@@ -79,12 +79,15 @@ button{font:inherit;cursor:pointer}
 .hs{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;transform:scale(var(--k,1));border-radius:50%;border:4px solid #fff;background:var(--red);color:#fff;font-weight:800;font-size:24px;line-height:1;padding:0;animation:pulse 1.6s infinite}
 .hs-tag{position:absolute;margin:-15px 0 0 calc(30px*var(--k,1));transform:scale(var(--k,1));transform-origin:left center;background:#111;color:#fff;font-size:14px;font-weight:600;padding:5px 12px;border-radius:999px;pointer-events:none;white-space:nowrap}
 .door-dark{position:absolute;left:262px;top:284px;width:43px;height:98px;background:#1b1410}
-.door-leaf{position:absolute;left:262px;top:284px;width:43px;height:98px;background:url(/img/house-front.jpg) -262px -284px/870px 580px no-repeat;transform-origin:left center;transition:transform .5s ease}
-.door-leaf.is-open{transform:perspective(400px) rotateY(-80deg)}
+.door-leaf{position:absolute;left:262px;top:284px;width:43px;height:98px;background:url(/img/house-front.jpg) -262px -284px/870px 580px no-repeat;transform-origin:left center;transition:transform .3s ease-out}
+.gdoor{position:absolute;left:538px;top:281px;width:255px;height:122px;overflow:hidden;background:#17120f}
+.gleaf{position:absolute;inset:0;background:url(/img/house-front.jpg) -538px -281px/870px 580px no-repeat;transition:transform .3s ease-out}
+.zone-ring{position:absolute;border:3px solid #fff;border-radius:8px;box-shadow:0 0 0 3px rgba(160,0,0,.85),0 0 26px 8px rgba(255,255,255,.75);opacity:0;transition:opacity .25s;pointer-events:none}
 .lens-in{position:absolute;left:0;top:0;width:0;height:0}
 .bg{position:absolute;background:center/contain no-repeat;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff)}
 .lens{position:absolute;box-sizing:border-box;border-radius:50%;border:8px solid #111;box-shadow:0 0 0 4px var(--red),0 14px 30px rgba(0,0,0,.35);background:#fff no-repeat;overflow:hidden;pointer-events:none}
 .lens-handle{position:absolute;width:18px;height:84px;border-radius:9px;background:#111;transform:rotate(-45deg);pointer-events:none}
+.lens[data-v=out]{background-image:url(/img/house-front.jpg)}
 .lens[data-v=plan]{background-image:url(/img/house-plan.jpg)}
 .lens[data-v=attic]{background-image:url(/img/house-attic.jpg)}
 .lens[data-v=window]{background-image:url(/img/house-window.jpg)}

@@ -13,7 +13,7 @@ module.exports = (cfg, parts) => ({
 <div class="stage-wrap" id="stage-wrap" data-view="out">
 <div class="stage" id="stage" data-view="out"></div>
 </div>
-<p class="stage-hint">Tap a red dot to look inside, then move the magnifying glass around. On a phone, drag your finger.</p>
+<p class="stage-hint">Move the magnifying glass over a red dot to look inside. On a phone, press and drag; let go to come back out.</p>
 </div>
 <div class="panel">
 <div data-panel="out">
