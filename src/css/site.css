@@ -65,6 +65,9 @@ button{font:inherit;cursor:pointer}
 .glass-note{font-size:15px;line-height:1.45;margin:0;color:#333}
 .kicker{font-size:15px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--pink);margin:0 0 14px}
 .kicker-red{color:var(--red)}
+.hero-grid-2{position:relative}
+.hero-grid-2>.pitch,.hero-grid-2>.card{position:relative;z-index:1}
+.pitch-mark{position:absolute;left:-5%;bottom:-6%;width:min(54%,760px);height:auto;opacity:.14;transform:rotate(-6deg);pointer-events:none;z-index:0}
 .pitch-title{font-size:clamp(48px,7vw,88px);line-height:.95;letter-spacing:-.04em;color:#fff}
 .pitch-lead{font-size:24px;line-height:1.35;font-weight:600;margin:26px 0 14px}
 .pitch-body{font-size:19px;color:#ffe4e1;margin-bottom:24px}
@@ -323,3 +326,4 @@ html{scroll-padding-top:90px}
 .header-phone{order:2;margin-left:auto}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (max-width:980px){.pitch-mark{width:92%;left:auto;right:-14%;top:150px;bottom:auto}}

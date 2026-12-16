@@ -36,6 +36,7 @@ module.exports = (cfg, parts) => ({
 </div>
 <div class="slide" data-slide="1" inert>
 <div class="hero-grid hero-grid-2">
+<img class="pitch-mark" src="/img/scorpion-white.svg" width="1788" height="816" alt="">
 <div class="pitch">
 <p class="kicker">Since 1969 &middot; Cedar Park, Texas</p>
 <h2 class="pitch-title">We&#39;ve done the research!</h2>
